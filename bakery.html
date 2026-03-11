@@ -1,0 +1,305 @@
+<!-- <link rel="stylesheet" href="css/bakery.css"> -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Bakery | KitchenLab</title>
+  <link rel="stylesheet" href="bakery.css">
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #fff8f8;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  background: #d3547a;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.navbar a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 50px;
+  background: linear-gradient(to right, #d3547a, #f8a5c2);
+  color: white;
+}
+
+/* Filter */
+.filter {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #d3547a;
+  color: white;
+}
+
+/* Recipes */
+.recipes {
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.recipe-card {
+    position: relative;
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.thumb {
+  height: 120px;
+  background: #f0cfd8;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.detail-btn {
+  margin-top: 10px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #d3547a;
+  color: white;
+  cursor: pointer;
+}
+
+.rating {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.stars {
+  color: #f4a261; /* bisa pakai var(--accent) */
+  letter-spacing: 1px;
+}
+
+.score {
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+.review {
+  color: #777;
+  margin-left: 3px;
+}
+
+.chef-rating {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+/* Badge TOP */
+.badge.top {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: gold;
+  color: #333;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.badge-bottom {
+  background: var(--primary);
+  color: white;
+}
+
+/* Chatbot */
+.chatbot {
+  background: white;
+  padding: 40px;
+}
+
+.chatbox {
+  background: #f5e6ea;
+  padding: 15px;
+  border-radius: 10px;
+  height: 160px;
+}
+
+.chat {
+  padding: 10px;
+  border-radius: 15px;
+  margin-bottom: 8px;
+  max-width: 70%;
+}
+
+.chat.bot {
+  background: #f8a5c2;
+  color: white;
+}
+
+.chat.user {
+  background: #ddd;
+  margin-left: auto;
+}
+
+.chat-input {
+  display: flex;
+  margin-top: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #d3547a;
+  color: white;
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <h1>🧁 KitchenLab</h1>
+  <nav>
+    <a href="index.html">Beranda</a>
+    <a href="masakan.html">Masakan</a>
+    <!-- <a href="#">Beranda</a> -->
+    <!-- <a href="#">Masakan</a> -->
+    <a href="#">KitChat Bot</a>
+    <a href="#">Kelas Live</a>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <h2>Bakery & Dessert</h2>
+  <p>Kue, roti, pastry, dan dessert favorit</p>
+</section>
+
+<!-- Filter -->
+<section class="filter">
+  <button class="filter-btn active">Semua</button>
+  <button class="filter-btn">Cake</button>
+  <button class="filter-btn">Bread</button>
+  <button class="filter-btn">Pastry</button>
+  <button class="filter-btn">Dessert</button>
+</section>
+
+<!-- Resep Bakery -->
+<section class="recipes">
+  <div class="recipe-card">
+    <div class="thumb"></div>
+    <h3>Chocolate Cake</h3>
+    <p>Chef Maria</p>
+    <button class="detail-btn">Lihat Resep</button>
+  </div>
+
+  <div class="recipe-card">
+    <div class="thumb"></div>
+    <h3>Croissant Butter</h3>
+    <p>Chef Louis</p>
+    <button class="detail-btn">Lihat Resep</button>
+  </div>
+
+  <div class="recipe-card">
+    <div class="thumb"></div>
+    <h3>Donat Gula</h3>
+    <p>Chef Rina</p>
+    <button class="detail-btn">Lihat Resep</button>
+  </div>
+
+  <div class="recipe-card">
+    <div class="thumb"></div>
+    <h3>Tiramisu</h3>
+    <p>Chef Marco</p>
+    <button class="detail-btn">Lihat Resep</button>
+  </div>
+
+  <div class="recipe-card">
+  <span class="badge top">TOP RECIPE</span>
+
+  <div class="thumb"></div>
+  <h3>Tiramisu Cake</h3>
+
+  <div class="rating">
+    <span class="stars">★★★★★</span>
+    <span class="score">4.8</span>
+    <span class="review">(120)</span>
+  </div>
+
+  <p class="chef-rating">👨‍🍳 Chef Mia • ⭐ 4.9</p>
+  <button class="detail-btn">Lihat Resep</button>
+</div>
+
+</section>
+
+<!-- Chatbot -->
+<section class="chatbot">
+  <h3>🤖 Rekomendasi Baking</h3>
+
+  <div class="chatbox">
+    <div class="chat bot">Bahan baking apa yang kamu punya?</div>
+    <div class="chat user">Tepung, telur, coklat </div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" placeholder="Masukkan bahan baking...">
+    <button>Kirim</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2026 KitchenLab - Bakery</p>
+</footer>
+
+</body>
+</html>
